@@ -3775,6 +3775,22 @@ const auth = firebase.auth();
         }
 
         init();
+                document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+document.addEventListener('keydown', (e) => {
+  const key = e.key.toLowerCase();
+  const isDevTools =
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+    (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key));
+  const isViewSource =
+    (e.ctrlKey || e.metaKey) && key === 'u';
+
+  if (isDevTools || isViewSource) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+});
     </script>
 </body>
 </html>
